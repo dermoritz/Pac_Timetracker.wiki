@@ -1,13 +1,30 @@
-This page describes the resources with their methods available for timtracker (security unaware):
-**under construction**
+This page describes the resources with their methods available for timetracker (security unaware):
+**work in progress**
 
-/timetracker
+**/timetracker**
 * GET -> links
 * Link -> user
 * Link -> project
 * Link -> booking
-* Link -> user-administration
-/timetracker/user/[user_id]
-* Get -> user data
-* Put -> update user data
+
+**/user/**
+* Get -> list -> links (user/[user_id])
+* Post -> add user
+
+**/user/[user_id]**
+* Get -> single user data
+* Put -> update
+* Delete -> delete
+* Link -> associated projects
+* Link -> bookings
+
+**user/[user_id]/projects**
+* Get -> List (associated projects)
+* Link -> project
+
+**user/[user_id]/projects/[project_id]**
+* Post -> add project
+* Delete -> remove project
+
+**user/[user_id]/booking**
 * 
