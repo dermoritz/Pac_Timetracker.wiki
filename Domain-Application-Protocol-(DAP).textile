@@ -1,0 +1,13 @@
+This page describes the resources with their methods available for timtracker (security unaware):
+**under construction**
+
+/timetracker
+* GET -> links
+* Link -> user
+* Link -> project
+* Link -> booking
+* Link -> user-administration
+/timetracker/user/[user_id]
+* Get -> user data
+* Put -> update user data
+* 
