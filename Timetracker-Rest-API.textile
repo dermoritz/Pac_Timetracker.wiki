@@ -13,19 +13,25 @@ h3. common operations for all resources
 
 For all resources the CRUD operations are equal and accept/respond either application/json or application/xml. Per default json is used but if request was sent with content-type header application/xml the response will be in xml format. The operationas are (http method: path, description):
 * POST:/{resource}, creates an entity, return 201 on success
-* GET:/{resource}/{id}, retrieves the entity with given id, returns entity and 200 on success, 404 if not found 
+* GET:/{resource}/{id}, retrieves the entity with given id, returns entity and 200 on success, 404 if not found, the header for last modified is set accordingly to date in data base 
 * PUT:/{resource}/{id}, updates entity with given id with data in body, returns 204 on success, 404 if not found
 * DELETE:/{resource}/{id}, deletes entity with given id, returns 204 on success, 404 if not found
 * GET:/{resource}/all with query param "page" and "pageSize", if parameters are omitted all entities will be returned
 
 h3. resource specific operations
+
 h4. booking
 * GET: /booking/user/{userId} returns all bookings for given user
 * GET: /booking/project/{projectId} returns all bookings for given project
 * GET: /booking/{userId}/{epochStart}/{epochEnd} Returns all bookings for given user that overlap with given time interval (creation of a booking with this data will be rejected)
 
 h4. project
-* GET: /project/{name} returns project with given name
+* GET: /project/{name} returns project with given name, 404 if not found
 
 h4. user
+* GET: /user/{name} returns user with given name, 404 if not found
+* GET: /user/current returns user currently signed in
 
+h4. usersproject
+* GET: /usersprojects/user/{userId} returns projects registered to given user
+* GET: /usersprojects/project/{projectId} returns users registered to given project
