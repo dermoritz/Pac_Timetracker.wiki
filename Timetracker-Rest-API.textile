@@ -19,3 +19,13 @@ For all resources the CRUD operations are equal and accept/respond either applic
 * GET:/{resource}/all with query param "page" and "pageSize", if parameters are omitted all entities will be returned
 
 h3. resource specific operations
+h4. booking
+* GET: /booking/user/{userId} returns all bookings for given user
+* GET: /booking/project/{projectId} returns all bookings for given project
+* GET: /booking/{userId}/{epochStart}/{epochEnd} Returns all bookings for given user that overlap with given time interval (creation of a booking with this data will be rejected)
+
+h4. project
+* GET: /project/{name} returns project with given name
+
+h4. user
+
