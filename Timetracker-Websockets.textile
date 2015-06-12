@@ -1,3 +1,9 @@
 Timetracker exposes some views to data as web sockets to provide real time updates to clients. The url pattern is: 
-@<serveradress:ip>/timetracker-backend/@
+@ws://<serveradress:ip>/timetracker-backend@
+
+Add the following parts to get current view of ...:
+* @/allbookings@: ... all bookings
+* @/allprojects@: ... all projects
+* @/allusers@: ... all users
+* @/allbookings/{projectId}@ ... all bookings for given project id
 
